@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSecure Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+<style>
+:root {
+    --bg: #0f0f12;
+    --card: #16161d;
+    --text: #ffffff;
+    --accent: #6a5acd;
+    --border: #333;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; }
+.navbar { background: var(--card); border-bottom: 1px solid var(--border); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); margin-bottom: 20px; }
+.card-header { font-weight: 600; }
+.form-control { background: #1e1e26; border: 1px solid var(--border); color: white; border-radius: 12px; }
+.btn-primary { background: var(--accent); border: none; font-weight: 600; border-radius: 12px; }
+.btn-primary:hover { background: #5a4ac3; }
+pre { background: #1e1e26; color: #ffffff; border: 1px solid var(--border); border-radius: 12px; font-family: 'Courier New', monospace; font-size: 0.8rem; max-height: 250px; overflow-y: auto; white-space: pre-line; padding: 10px; }
+.list-group-item { background: #1e1e26; border-color: var(--border); color: var(--text); border-radius: 8px; }
+.badge { background: var(--accent); }
+.alert { border-radius: 12px; border: 1px solid var(--border); }
+.spinner-border { width: 1.5rem; height: 1.5rem; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="bi bi-shield-lock"></i> NetSecure</a>
+    </div>
+</nav>
+
+<!-- Dashboard Container -->
+<div class="container">
+    <div class="row">
+
+        <!-- Scanner Panel -->
+        <div class="col-xl-4 col-lg-5 col-md-12 mb-4">
+            <div class="card p-4">
+                <h4 class="mb-4 text-center text-white"><i class="bi bi-binoculars"></i> Network Scanner</h4>
+                <input type="text" class="form-control mb-3" id="ipInput" placeholder="Enter IP Address">
+                <button onclick="startScan()" class="btn btn-primary w-100 mb-3">Start Scan</button>
+                <div id="results"></div>
+            </div>
+        </div>
+
+        <!-- Logs and IDS Panel -->
+        <div class="col-xl-8 col-lg-7 col-md-12">
+            <!-- Activity Log -->
+            <div class="card p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="text-white mb-0"><i class="bi bi-file-earmark-text"></i> Activity Log</h5>
+                    <button onclick="fetchLogs()" class="btn btn-sm btn-outline-light">Refresh</button>
+                </div>
+                <pre id="logOutput">Loading logs...</pre>
+            </div>
+
+            <!-- IDS Alerts -->
+            <div class="card p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="text-white mb-0"><i class="bi bi-exclamation-triangle"></i> IDS Alerts</h5>
+                    <button onclick="fetchIDSAlerts()" class="btn btn-sm btn-outline-light">Refresh</button>
+                </div>
+                <pre id="idsAlertOutput">Loading IDS alerts...</pre>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 text-center">
+                        <h6 class="text-white">Open Ports</h6>
+                        <h3 id="openPortsCount" class="text-success">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 text-center">
+                        <h6 class="text-white">Recent Alerts</h6>
+                        <h3 id="recentAlertsCount" class="text-warning">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+function updateStats(openPorts=0, alerts=0) {
+    document.getElementById('openPortsCount').innerText = openPorts;
+    document.getElementById('recentAlertsCount').innerText = alerts;
+}
+
+function startScan() {
+    const ip = document.getElementById("ipInput").value.trim();
+    const resultsDiv = document.getElementById("results");
+    const btn = document.querySelector("button[onclick='startScan()']");
+    if (!ip) { resultsDiv.innerHTML = '<div class="alert alert-danger">⚠️ Enter a valid IP.</div>'; return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Scanning...';
+    resultsDiv.innerHTML = '<div class="text-center my-3"><div class="spinner-border text-primary" role="status"></div> <strong>Scanning ports 1–1000...</strong></div>';
+
+    fetch("/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ip_range: ip })
+    }).then(res => res.json()).then(data => {
+        btn.disabled = false; btn.innerHTML = 'Start Scan';
+        if (data.error) { resultsDiv.innerHTML = `<div class="alert alert-danger">❌ ${data.error}</div>`; return; }
+
+        const portsList = data.open_ports.length > 0
+            ? data.open_ports.map(p => `<li class="list-group-item">Port <strong>${p}</strong> <span class="badge float-end bg-success">Open</span></li>`).join('')
+            : '<li class="list-group-item text-center text-muted">No open ports</li>';
+
+        resultsDiv.innerHTML = `<div class="card border-success"><div class="card-body"><h5 class="card-title text-center text-white">✅ Scan Complete</h5><p class="text-center text-white">Target: <strong>${data.ip}</strong></p><ul class="list-group">${portsList}</ul></div></div>`;
+        updateStats(data.open_ports.length, document.getElementById('recentAlertsCount').innerText);
+        fetchLogs(); fetchIDSAlerts();
+    }).catch(() => { btn.disabled=false; btn.innerHTML='Start Scan'; resultsDiv.innerHTML='<div class="alert alert-danger">🚨 Server error.</div>'; });
+}
+
+function fetchLogs() {
+    fetch('/logs').then(res => res.json()).then(data => {
+        const logEl = document.getElementById('logOutput');
+        const lines = (data.logs || '').split('\n').filter(l=>l.trim()!=='');
+        logEl.textContent = lines.slice(-10).join('\n');
+    });
+}
+
+function fetchIDSAlerts() {
+    fetch('/ids_alerts').then(res => res.json()).then(data => {
+        const alertEl = document.getElementById('idsAlertOutput');
+        const lines = (data.alerts || '').split('\n').filter(l=>l.trim()!=='');
+        alertEl.textContent = lines.slice(-10).join('\n');
+        updateStats(document.getElementById('openPortsCount').innerText, lines.length);
+    });
+}
+
+fetchLogs(); fetchIDSAlerts();
+setInterval(fetchLogs, 5000);
+setInterval(fetchIDSAlerts, 5000);
+</script>
+
+</body>
+</html>

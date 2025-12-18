@@ -1,0 +1,43 @@
+2025-12-18 02:46:14,486 - INFO - IDS_START - Starting network sniffing thread...
+2025-12-18 02:46:15,365 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.9:5000
+2025-12-18 02:46:15,365 - INFO - [33mPress CTRL+C to quit[0m
+2025-12-18 02:46:20,340 - INFO - IDS_RESET - Detection state reset (simulated time window)
+2025-12-18 02:46:29,087 - INFO - IDS_RESET - Detection state reset (simulated time window)
+2025-12-18 02:46:32,301 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:32] "[33mGET /ids_alerts HTTP/1.1[0m" 404 -
+2025-12-18 02:46:32,351 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:32] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:32,542 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:32] "[33mGET /ids_alerts HTTP/1.1[0m" 404 -
+2025-12-18 02:46:32,640 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:32] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:33,004 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:33] "GET / HTTP/1.1" 200 -
+2025-12-18 02:46:33,897 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:33] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:33,927 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:33] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:38,881 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:38] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:38,901 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:38] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:43,586 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:43] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:43,881 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:43] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:48,887 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:48] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:48,920 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:48] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:53,014 - INFO - IDS_RESET - Detection state reset (simulated time window)
+2025-12-18 02:46:53,631 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:53] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:53,767 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:53] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:53,794 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:53] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:46:53,879 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:53] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:55,819 - INFO - IDS_RESET - Detection state reset (simulated time window)
+2025-12-18 02:46:58,882 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:58] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:46:58,910 - INFO - 127.0.0.1 - - [18/Dec/2025 02:46:58] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:03,721 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:03] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:04,006 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:04] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:09,023 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:09] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:09,044 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:09] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:13,719 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:13] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:14,010 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:14] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:19,024 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:19] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:19,047 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:19] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:23,720 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:23] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:24,009 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:24] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:29,009 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:29] "[33mGET /ids_logs HTTP/1.1[0m" 404 -
+2025-12-18 02:47:29,038 - INFO - 127.0.0.1 - - [18/Dec/2025 02:47:29] "GET /logs HTTP/1.1" 200 -
+2025-12-18 02:47:33,339 - INFO - IDS_STOP - Sniffing thread stopped.
+2025-12-18 02:47:33,339 - INFO - Application shut down.
